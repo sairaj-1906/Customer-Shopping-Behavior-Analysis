@@ -153,7 +153,7 @@ Customer-Shopping-Behavior-Analysis/
    - Open `CustomerBehaviorDashboard.pbix` in **Power BI Desktop**.
    - Update the data source connection if needed and click **Refresh**.
 
----
+---      
 
 ## 📄 License
 
