@@ -128,7 +128,6 @@ Customer-Shopping-Behavior-Analysis/
 ├── CustomerShoppingBehaviorAnalysis.ipynb # Python EDA, cleaning & DB load
 ├── CustomerBehaviorSQL_Queries.sql       # 10 business SQL queries (Q1–Q10)
 ├── CustomerBehaviorDashboard.pbix        # Interactive Power BI dashboard
-├── CustomerBehaviorDashboard.pdf         # Exported dashboard
 ├── Customer_Shopping_Behavior_Analysis_Report.pdf # Written project report
 ├── Customer_Shopping_Behavior_Analysis.pptx # Presentation deck
 ├── Customer_Shopping_Behavior_Analysis.pdf # Exported project analysis
