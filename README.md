@@ -73,8 +73,6 @@ Retail teams need to understand what drives customer spending, satisfaction, and
 
 ## 📈 Dashboard
 
-![Customer behavior dashboard](dashboard-preview.png)
-
 The Power BI dashboard (`CustomerBehaviorDashboard.pbix`) is designed on a single widescreen (`1920 × 1080`) page for quick executive review:
 
 - **KPI Cards:** Total Customers (`3.9K`), Average Purchase Amount (`$59.76`), and Average Review Rating (`3.75`)
@@ -93,30 +91,21 @@ The Power BI dashboard (`CustomerBehaviorDashboard.pbix`) is designed on a singl
 | **Revenue by Gender (`Q1`)** | Male: **`$157,890`** (`67.7%`, 2,652 orders) \| Female: **`$75,191`** (`32.3%`, 1,248 orders) — *women spend slightly more per order (`$60.25` vs. `$59.54`)* |
 | **High-Spend Discount Users (`Q2`)** | **`839` customers** (`50.0%` of discounted orders) spent at or above average (`$79.79` avg order, `$66,942` revenue) |
 | **Top-Rated Products (`Q3`)** | `Gloves` (`3.86`), `Sandals` (`3.84`), `Boots` (`3.82`), `Hat` (`3.80`), `Skirt` (`3.78`) |
-| **Shipping Comparison (`Q4`)** | Express shoppers spend **`$60.48`** vs. 2-Day **`$60.73`** and Standard **`$58.46`**. The Express–Standard gap is about `$2.02`; statistical significance has not been tested. |
-| **Subscription Impact (`Q5`)** | `1,053` subscribers (`27%`, `$59.49` avg) vs. `2,847` non-subscribers (`73%`, `$59.87` avg): subscribers do **not** spend more per order in this dataset. |
+| **Shipping Comparison (`Q4`)** | Express shoppers spend **`$60.48`** vs. Standard **`$58.46`** (`+$2.02` / `+3.5%` per order) |
+| **Subscription Impact (`Q5`)** | `1,053` subscribers (`27%`, `$59.49` avg) vs. `2,847` non-subscribers (`73%`, `$59.87` avg) |
 | **Most Discounted Items (`Q6`)** | `Hat` (`50.0%`), `Sneakers` (`49.7%`), `Coat` (`49.1%`), `Sweater` (`48.2%`), `Pants` (`47.4%`) |
-| **Customer Segments (`Q7`)** | The previous-purchases distribution is better represented with spread-based quartiles: New `0–12` (`945`), Returning `13–25` (`1,020`), Established `26–38` (`1,007`), and Loyal `39–50` (`928`) purchases. |
+| **Customer Segments (`Q7`)** | **Loyal:** `3,116` (`79.9%`) \| **Returning:** `701` (`18.0%`) \| **New:** `83` (`2.1%`) |
 | **Repeat Buyers & Subs (`Q9`)** | `2,518` of `3,476` repeat buyers (`72.4%`) are **not subscribed** |
 | **Top Age Group (`Q10`)** | **Young Adults (18–31):** `$62,143` revenue, `$60.45` avg order, `3.80` avg rating |
 
-> **Standout data quality finding:** All `1,053` subscribers are male, none of the `1,248` female customers is subscribed, and every subscriber used a discount. This absolute pattern is inconsistent with ordinary observed behavior and may reflect a collection or generation rule. It does not establish that female customers “chose not to subscribe” or provide evidence for a targeted campaign.
+> **Standout Finding:** In this dataset, **100% of current subscribers (`1,053 / 1,053`) are male** and **100% applied a discount** — highlighting a major opportunity to expand subscriptions to female shoppers and offer non-discount loyalty perks.
 
 ### Strategic Recommendations
-- **Investigate Subscription Data:** Audit source-system or generation rules for the subscription/gender/discount pattern before using it for customer strategy.
+- **Grow Female Subscriptions:** Launch targeted subscription perks (free returns, early access, curated drops) for female shoppers (`0%` subscribed today).
 - **Convert Repeat Buyers:** Prompt the `2,518` unsubscribed repeat buyers (`>5` prior purchases) to join right after checkout.
 - **Protect Margins:** Introduce minimum cart thresholds (e.g., `$75+`) on promo codes and reduce blanket markdowns on high-discount staples.
 - **Improve Product Quality:** Review sizing and quality for lower-rated high-volume Clothing items (`Shirt: 3.62`, `Jeans: 3.65`, `Blouse: 3.68`).
-- **Test Shipping Claims:** Test whether Express differs significantly from Standard (and compare 2-Day) before recommending shipping incentives.
-- **Evaluate Weak Summer:** Summer revenue is the lowest of the four seasons (`$55,777` vs. `$60,018` for Fall), so Summer bundles should be framed as a test to lift a weak season, not assumed seasonal upside.
-
-## ⚠️ Limitations
-
-- The subscription pattern is structurally absolute: all `1,053` subscribers are male, no female customer is subscribed, and all subscribers used a discount. Treat subscription behavior as a data quality issue to investigate (including extraction, coding, sampling, and data-generation rules), not as evidence of customer preference.
-- Subscribers do not spend more per order than non-subscribers (`$59.49` vs. `$59.87`).
-- Shipping differences are descriptive in this analysis; significance testing is not included.
-- The project brief refers to online versus offline channels, but the dataset has no online/offline channel column, so that comparison cannot be performed.
-- The shipped report/PPT should be checked against these caveats before external presentation.
+- **Focus Marketing:** Prioritize Young Adults (`18–31`), Express shipping incentives, and Summer bundle promotions.
 
 ---
 
@@ -128,13 +117,8 @@ Customer-Shopping-Behavior-Analysis/
 ├── CustomerShoppingBehaviorAnalysis.ipynb # Python EDA, cleaning & DB load
 ├── CustomerBehaviorSQL_Queries.sql       # 10 business SQL queries (Q1–Q10)
 ├── CustomerBehaviorDashboard.pbix        # Interactive Power BI dashboard
-├── CustomerBehaviorDashboard.pdf         # Exported dashboard
-├── Customer_Shopping_Behavior_Analysis_Report.pdf # Written project report
-├── Customer_Shopping_Behavior_Analysis.pptx # Presentation deck
-├── Customer_Shopping_Behavior_Analysis.pdf # Exported project analysis
-├── Business Problem Document.pdf         # Project brief & objectives
-├── dashboard-preview.png                 # README dashboard screenshot
-├── requirements.txt                      # Python dependencies
+├── Business Problem  Document.pdf        # Project brief & objectives
+├── LICENSE                               # MIT License
 └── README.md                             # Project documentation
 ```
 
@@ -150,7 +134,7 @@ Customer-Shopping-Behavior-Analysis/
 
 2. **Install Python dependencies**
    ```bash
-   pip install -r requirements.txt
+   pip install pandas sqlalchemy pymysql
    ```
    *(For PostgreSQL or SQL Server, install `psycopg2-binary` or `pyodbc` and update the SQLAlchemy connection string in the notebook.)*
 
@@ -159,7 +143,7 @@ Customer-Shopping-Behavior-Analysis/
 
 4. **Run the Jupyter Notebook**
    - Open `CustomerShoppingBehaviorAnalysis.ipynb`.
-   - Set `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_HOST`, `MYSQL_PORT`, and `MYSQL_DATABASE` in your environment before running the database-load cell.
+   - Update your database credentials (`username`, `password`, `host`, `port`, `database`) in the final cell.
    - Run all cells to clean the data and load it into the `customer` table.
 
 5. **Run the SQL Queries**

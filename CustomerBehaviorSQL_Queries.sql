@@ -41,22 +41,19 @@ group by item_purchased
 order by discount_rate desc
 limit 5;
 
--- Q7. Segment customers using the spread of previous purchases (quartile-based):
--- New 1-12, Returning 13-25, Established 26-38, Loyal 39-50.
+-- Q7. Segment customers into New, Returning, and Loyal based on their total number of previous purchases, and show the count of each segment.
 with customer_type as (
 	select customer_id, previous_purchases,
 	case
-		when previous_purchases <= 12 then 'New'
-		when previous_purchases <= 25 then 'Returning'
-		when previous_purchases <= 38 then 'Established'
+		when previous_purchases = 1 then 'New'
+		when previous_purchases between 2 and 10 then 'Returning'
 		else 'Loyal'
 		end as customer_segment
 	from customer
 )
 select customer_segment, count(*) as "Number of Customers"
 from customer_type
-group by customer_segment
-order by field(customer_segment, 'New', 'Returning', 'Established', 'Loyal');
+group by customer_segment;
 
 -- Q8. What are the top 3 most purchased products within each category?
 with item_counts as (
